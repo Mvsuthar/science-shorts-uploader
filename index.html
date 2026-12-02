@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Shorts Uploader</title>
+<meta name="description" content="Science Shorts Uploader is a private tool that publishes short animated science videos to one YouTube channel after the channel's owner approves each video.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7285'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='10' ry='4.2'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='4.2' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='4.2' transform='rotate(120 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f7f8;
+    --surface: #ffffff;
+    --ink: #0f1b24;
+    --muted: #51606b;
+    --line: #dde3e7;
+    --accent: #0b7285;
+    --accent-strong: #095c6b;
+    --accent-soft: #e3f3f5;
+    --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c1418;
+      --surface: #121d23;
+      --ink: #e6edf0;
+      --muted: #9db0b9;
+      --line: #22323a;
+      --accent: #5fd3e2;
+      --accent-strong: #8fe3ee;
+      --accent-soft: #16303a;
+      --on-accent: #0c1418;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: var(--accent-strong); }
+  .wrap { max-width: 720px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+  .site { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; line-height: 1.2; text-decoration: none; }
+  .brand:hover { color: var(--ink); }
+  .logo { width: 30px; height: 30px; flex: none; }
+  .logo .bg { fill: var(--accent); }
+  .logo .fg { fill: none; stroke: var(--on-accent); stroke-width: 1.6; }
+  .logo .dot { fill: var(--on-accent); }
+  .bar nav a { font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+  main { padding-top: 40px; padding-bottom: 56px; }
+  .kicker { margin: 0 0 8px; color: var(--accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1.15; letter-spacing: -0.015em; }
+  h2 { margin: 44px 0 12px; font-size: 1.3rem; line-height: 1.3; }
+  p { margin: 0 0 14px; }
+  .lead { margin-bottom: 22px; color: var(--muted); font-size: 1.15rem; }
+  .button { display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 650; text-decoration: none; }
+  .button:hover { background: var(--accent-strong); color: var(--on-accent); }
+
+  .steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { position: relative; padding: 16px 18px 16px 60px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); counter-increment: step; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 18px; top: 16px;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 0.9rem; font-weight: 700; line-height: 1;
+  }
+  .steps strong { display: block; }
+
+  .perms { margin: 0 0 14px; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .perms li { padding: 14px 18px; border-top: 1px solid var(--line); }
+  .perms li:first-child { border-top: 0; }
+  .perms strong { display: block; }
+  .perms code { color: var(--muted); font-size: 0.8125rem; }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  footer .wrap { padding-top: 22px; padding-bottom: 32px; }
+  footer p { margin: 0 0 8px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect class="bg" width="32" height="32" rx="8"/>
+        <ellipse class="fg" cx="16" cy="16" rx="10" ry="4.2"/>
+        <ellipse class="fg" cx="16" cy="16" rx="10" ry="4.2" transform="rotate(60 16 16)"/>
+        <ellipse class="fg" cx="16" cy="16" rx="10" ry="4.2" transform="rotate(120 16 16)"/>
+        <circle class="dot" cx="16" cy="16" r="2.2"/>
+      </svg>
+      <span>Science Shorts Uploader</span>
+    </a>
+    <nav><a href="privacy.html">Privacy Policy</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="kicker">Private publishing tool</p>
+  <h1>Science Shorts Uploader</h1>
+  <p class="lead">Science Shorts Uploader makes short animated videos about the science behind everyday things and publishes them to one YouTube channel, only after the channel's owner approves each video.</p>
+  <a class="button" href="privacy.html">Read the Privacy Policy</a>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Make</strong>It writes and fact-checks a script, adds a narrated voice-over and animates it into a vertical Short.</li>
+    <li><strong>Review</strong>It sends the finished Short to the channel owner. Nothing is posted without the owner's approval.</li>
+    <li><strong>Publish</strong>It uploads approved Shorts to the owner's channel through the YouTube Data API, with the title, description, tags, privacy setting and publish time the owner chose. When YouTube's rules call for it, it labels the video as altered or synthetic content.</li>
+    <li><strong>Learn</strong>It reads the channel's YouTube Analytics reports, such as views and watch time, to plan better topics and videos.</li>
+  </ol>
+
+  <h2>Google permissions it asks for</h2>
+  <p>The owner signs in with Google, and the app asks for three permissions:</p>
+  <ul class="perms">
+    <li><strong>Manage your YouTube videos</strong>Uploads approved Shorts with their details. <code>youtube.upload</code></li>
+    <li><strong>View your YouTube account</strong>Confirms it's posting to the right channel and lists the channel's own videos. <code>youtube.readonly</code></li>
+    <li><strong>View YouTube Analytics reports</strong>Reads performance numbers for the channel's videos. <code>yt-analytics.readonly</code></li>
+  </ul>
+  <p>These permissions don't let the app delete videos, read comments or messages, or change channel settings.</p>
+
+  <h2>Who can use it</h2>
+  <p>The app has one user: the owner of the channel it publishes to. It isn't offered to the public, and there's no sign-up.</p>
+
+  <h2>Terms of use</h2>
+  <p>The app uses YouTube API Services. By using the app, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. How Google handles your data is described in the <a href="https://www.google.com/policies/privacy">Google Privacy Policy</a>, and how this app handles it is described in its <a href="privacy.html">Privacy Policy</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Science Shorts Uploader is an independent tool. It isn't made or endorsed by YouTube or Google.</p>
+    <nav>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>
+      <a href="https://www.google.com/policies/privacy">Google Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
